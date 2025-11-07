@@ -1,0 +1,20 @@
+Transformer - Fixed sample test results with 5 samples per class
+============================================================
+Fixed test sample index: 0
+Test accuracy: 0.0000
+Fine-tuning train accuracy: 0.1938
+Pretrain accuracy (0050 material): 1.0000
+
+True label: 0 (D1)
+Predicted label: 6 (D7)
+Prediction correct: No
+
+Prediction probability distribution:
+  Class 0 (D1): 0.1136
+  Class 1 (D2): 0.0869
+  Class 2 (D3): 0.1082
+  Class 3 (D4): 0.1227
+  Class 4 (D5): 0.1580
+  Class 5 (D6): 0.1352
+  Class 6 (D7): 0.1625
+  Class 7 (W): 0.1128

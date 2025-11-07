@@ -1,0 +1,1772 @@
+Experiment start time: 2025-07-16 23:32:41
+================================================================================
+Using device: cpu
+Loading data...
+Number of 0030 material samples: 160
+Number of 0050 material samples: 1199
+Feature dimension: 144
+Number of classes: 8
+
+Feature selection completed: 144 -> 50 features
+
+Class distribution in 0030 material:
+  Class 0 (D1): 20 samples
+  Class 1 (D2): 20 samples
+  Class 2 (D3): 20 samples
+  Class 3 (D4): 20 samples
+  Class 4 (D5): 20 samples
+  Class 5 (D6): 20 samples
+  Class 6 (D7): 20 samples
+  Class 7 (W): 20 samples
+
+Fixed test sample information:
+Test sample index: 0
+Test sample label: 0 (D1)
+
+Number of samples available for fine-tuning: 159
+Class distribution in available samples:
+  Class 0 (D1): 19 samples
+  Class 1 (D2): 20 samples
+  Class 2 (D3): 20 samples
+  Class 3 (D4): 20 samples
+  Class 4 (D5): 20 samples
+  Class 5 (D6): 20 samples
+  Class 6 (D7): 20 samples
+  Class 7 (W): 20 samples
+
+================================================================================
+Experimenting with model: ImprovedMLP
+================================================================================
+Note: ImprovedMLP model only tests 1-5 samples/class to avoid class mismatch issues
+
+================================================================================================================================================================
+Pretraining ImprovedMLP on source domain (0050 material)
+================================================================================================================================================================
+Epoch [20/250], Loss: 0.2912, Train Acc: 0.9024
+Epoch [40/250], Loss: 0.1854, Train Acc: 0.9358
+Epoch [60/250], Loss: 0.1095, Train Acc: 0.9650
+Epoch [80/250], Loss: 0.0796, Train Acc: 0.9758
+Epoch [100/250], Loss: 0.0933, Train Acc: 0.9725
+Epoch [120/250], Loss: 0.0650, Train Acc: 0.9842
+Epoch [140/250], Loss: 0.0354, Train Acc: 0.9933
+Epoch [160/250], Loss: 0.0292, Train Acc: 0.9917
+Epoch [180/250], Loss: 0.0213, Train Acc: 0.9942
+Epoch [200/250], Loss: 0.0128, Train Acc: 0.9950
+Epoch [220/250], Loss: 0.0067, Train Acc: 0.9967
+Epoch [240/250], Loss: 0.0064, Train Acc: 0.9975
+
+Pretraining completed! Best training accuracy: 1.0000
+Model saved to: ./pretrained_models/ImprovedMLP_pretrained.pth
+
+
+************************************************************
+Testing fine-tuning performance with 1 samples per class
+************************************************************
+Fine-tuning set: 8 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning ImprovedMLP on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 1 samples, need to generate 19 samples
+  Class 1: original 1 samples, need to generate 19 samples
+  Class 2: original 1 samples, need to generate 19 samples
+  Class 3: original 1 samples, need to generate 19 samples
+  Class 4: original 1 samples, need to generate 19 samples
+  Class 5: original 1 samples, need to generate 19 samples
+  Class 6: original 1 samples, need to generate 19 samples
+  Class 7: original 1 samples, need to generate 19 samples
+Data augmentation completed: 8 -> 112 samples
+After augmentation, fine-tuning set: 112 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 14.1578, Train Acc: 0.1250, LR: 0.001000
+Epoch [10/25], Train Loss: 12.5346, Train Acc: 0.1250, LR: 0.001000
+Epoch [15/25], Train Loss: 11.9157, Train Acc: 0.1339, LR: 0.000250
+Epoch [20/25], Train Loss: 11.1092, Train Acc: 0.1250, LR: 0.000125
+Epoch [25/25], Train Loss: 10.9800, Train Acc: 0.1161, LR: 0.000063
+
+Stage 2: Unfreeze all feature extractors (50 epochs)
+Epoch [5/50], Train Loss: 10.8252, Train Acc: 0.1250, LR: 0.000100
+Epoch [10/50], Train Loss: 10.3067, Train Acc: 0.1161, LR: 0.000050
+Epoch [15/50], Train Loss: 9.1078, Train Acc: 0.1250, LR: 0.000025
+Epoch [20/50], Train Loss: 9.3884, Train Acc: 0.1250, LR: 0.000025
+Epoch [25/50], Train Loss: 9.7841, Train Acc: 0.1339, LR: 0.000013
+Epoch [30/50], Train Loss: 9.8747, Train Acc: 0.1071, LR: 0.000013
+Epoch [35/50], Train Loss: 9.3988, Train Acc: 0.1250, LR: 0.000006
+Epoch [40/50], Train Loss: 9.4415, Train Acc: 0.1339, LR: 0.000006
+Epoch [45/50], Train Loss: 8.7405, Train Acc: 0.1339, LR: 0.000003
+Epoch [50/50], Train Loss: 9.3877, Train Acc: 0.1339, LR: 0.000002
+
+Test results for fixed test sample (index 0):
+Model predicted label: 1
+True label: 0
+Prediction correct: No
+Predicted class name: D2
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.0007
+  Class 1 (D2): 0.9992
+  Class 2 (D3): 0.0000
+  Class 3 (D4): 0.0000
+  Class 4 (D5): 0.0001
+  Class 5 (D6): 0.0000
+  Class 6 (D7): 0.0000
+  Class 7 (W): 0.0000
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 1
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 0.1696
+Test accuracy (fixed sample): 0.0000
+
+
+************************************************************
+Testing fine-tuning performance with 2 samples per class
+************************************************************
+Fine-tuning set: 16 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning ImprovedMLP on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 7: 2}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 2 samples, need to generate 18 samples
+  Class 1: original 2 samples, need to generate 18 samples
+  Class 2: original 2 samples, need to generate 18 samples
+  Class 3: original 2 samples, need to generate 18 samples
+  Class 4: original 2 samples, need to generate 18 samples
+  Class 5: original 2 samples, need to generate 18 samples
+  Class 6: original 2 samples, need to generate 18 samples
+  Class 7: original 2 samples, need to generate 18 samples
+Data augmentation completed: 16 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 13.1544, Train Acc: 0.1187, LR: 0.000500
+Epoch [10/25], Train Loss: 12.9987, Train Acc: 0.1250, LR: 0.000250
+Epoch [15/25], Train Loss: 11.7520, Train Acc: 0.1125, LR: 0.000250
+Epoch [20/25], Train Loss: 11.0698, Train Acc: 0.1125, LR: 0.000063
+Epoch [25/25], Train Loss: 11.6155, Train Acc: 0.1375, LR: 0.000031
+
+Stage 2: Unfreeze all feature extractors (50 epochs)
+Epoch [5/50], Train Loss: 10.9077, Train Acc: 0.1250, LR: 0.000100
+Epoch [10/50], Train Loss: 10.2204, Train Acc: 0.1250, LR: 0.000050
+Epoch [15/50], Train Loss: 10.0375, Train Acc: 0.1562, LR: 0.000050
+Epoch [20/50], Train Loss: 9.6630, Train Acc: 0.1062, LR: 0.000050
+Epoch [25/50], Train Loss: 9.0673, Train Acc: 0.1000, LR: 0.000025
+Epoch [30/50], Train Loss: 9.0110, Train Acc: 0.1500, LR: 0.000013
+Epoch [35/50], Train Loss: 9.2388, Train Acc: 0.1187, LR: 0.000013
+Epoch [40/50], Train Loss: 8.0434, Train Acc: 0.1500, LR: 0.000006
+Epoch [45/50], Train Loss: 8.4305, Train Acc: 0.1437, LR: 0.000003
+Epoch [50/50], Train Loss: 8.8770, Train Acc: 0.1062, LR: 0.000002
+
+Test results for fixed test sample (index 0):
+Model predicted label: 1
+True label: 0
+Prediction correct: No
+Predicted class name: D2
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.0058
+  Class 1 (D2): 0.9939
+  Class 2 (D3): 0.0000
+  Class 3 (D4): 0.0000
+  Class 4 (D5): 0.0003
+  Class 5 (D6): 0.0000
+  Class 6 (D7): 0.0000
+  Class 7 (W): 0.0000
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 2
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 0.1750
+Test accuracy (fixed sample): 0.0000
+
+
+************************************************************
+Testing fine-tuning performance with 3 samples per class
+************************************************************
+Fine-tuning set: 24 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning ImprovedMLP on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 3, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 3 samples, need to generate 17 samples
+  Class 1: original 3 samples, need to generate 17 samples
+  Class 2: original 3 samples, need to generate 17 samples
+  Class 3: original 3 samples, need to generate 17 samples
+  Class 4: original 3 samples, need to generate 17 samples
+  Class 5: original 3 samples, need to generate 17 samples
+  Class 6: original 3 samples, need to generate 17 samples
+  Class 7: original 3 samples, need to generate 17 samples
+Data augmentation completed: 24 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 13.1843, Train Acc: 0.1125, LR: 0.000500
+Epoch [10/25], Train Loss: 12.5652, Train Acc: 0.1187, LR: 0.000250
+Epoch [15/25], Train Loss: 12.3590, Train Acc: 0.1125, LR: 0.000125
+Epoch [20/25], Train Loss: 12.0975, Train Acc: 0.1313, LR: 0.000063
+Epoch [25/25], Train Loss: 11.0478, Train Acc: 0.1250, LR: 0.000031
+
+Stage 2: Unfreeze all feature extractors (50 epochs)
+Epoch [5/50], Train Loss: 11.2374, Train Acc: 0.1000, LR: 0.000100
+Epoch [10/50], Train Loss: 11.0224, Train Acc: 0.1062, LR: 0.000050
+Epoch [15/50], Train Loss: 10.3576, Train Acc: 0.1125, LR: 0.000025
+Epoch [20/50], Train Loss: 9.7022, Train Acc: 0.1250, LR: 0.000025
+Epoch [25/50], Train Loss: 9.9869, Train Acc: 0.1125, LR: 0.000013
+Epoch [30/50], Train Loss: 9.1368, Train Acc: 0.1125, LR: 0.000013
+Epoch [35/50], Train Loss: 9.6261, Train Acc: 0.1313, LR: 0.000006
+Epoch [40/50], Train Loss: 9.6272, Train Acc: 0.1125, LR: 0.000003
+Epoch [45/50], Train Loss: 9.5175, Train Acc: 0.1250, LR: 0.000002
+Epoch [50/50], Train Loss: 10.0722, Train Acc: 0.1187, LR: 0.000001
+
+Test results for fixed test sample (index 0):
+Model predicted label: 1
+True label: 0
+Prediction correct: No
+Predicted class name: D2
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.0008
+  Class 1 (D2): 0.9991
+  Class 2 (D3): 0.0000
+  Class 3 (D4): 0.0000
+  Class 4 (D5): 0.0001
+  Class 5 (D6): 0.0000
+  Class 6 (D7): 0.0000
+  Class 7 (W): 0.0000
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 3
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 0.1500
+Test accuracy (fixed sample): 0.0000
+
+
+************************************************************
+Testing fine-tuning performance with 4 samples per class
+************************************************************
+Fine-tuning set: 32 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning ImprovedMLP on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4, 6: 4, 7: 4}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 4 samples, need to generate 16 samples
+  Class 1: original 4 samples, need to generate 16 samples
+  Class 2: original 4 samples, need to generate 16 samples
+  Class 3: original 4 samples, need to generate 16 samples
+  Class 4: original 4 samples, need to generate 16 samples
+  Class 5: original 4 samples, need to generate 16 samples
+  Class 6: original 4 samples, need to generate 16 samples
+  Class 7: original 4 samples, need to generate 16 samples
+Data augmentation completed: 32 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 13.0668, Train Acc: 0.1250, LR: 0.001000
+Epoch [10/25], Train Loss: 12.2479, Train Acc: 0.1125, LR: 0.000500
+Epoch [15/25], Train Loss: 11.3669, Train Acc: 0.1313, LR: 0.000250
+Epoch [20/25], Train Loss: 11.1348, Train Acc: 0.1187, LR: 0.000125
+Epoch [25/25], Train Loss: 10.6229, Train Acc: 0.1250, LR: 0.000063
+
+Stage 2: Unfreeze all feature extractors (50 epochs)
+Epoch [5/50], Train Loss: 10.5701, Train Acc: 0.1187, LR: 0.000100
+Epoch [10/50], Train Loss: 9.2046, Train Acc: 0.1313, LR: 0.000050
+Epoch [15/50], Train Loss: 9.1951, Train Acc: 0.1313, LR: 0.000025
+Epoch [20/50], Train Loss: 9.0518, Train Acc: 0.1187, LR: 0.000025
+Epoch [25/50], Train Loss: 9.2053, Train Acc: 0.1562, LR: 0.000013
+Epoch [30/50], Train Loss: 9.0526, Train Acc: 0.1125, LR: 0.000013
+Epoch [35/50], Train Loss: 8.3987, Train Acc: 0.1187, LR: 0.000006
+Epoch [40/50], Train Loss: 9.1119, Train Acc: 0.0938, LR: 0.000003
+Epoch [45/50], Train Loss: 8.5880, Train Acc: 0.1250, LR: 0.000002
+Epoch [50/50], Train Loss: 8.6177, Train Acc: 0.1000, LR: 0.000001
+
+Test results for fixed test sample (index 0):
+Model predicted label: 1
+True label: 0
+Prediction correct: No
+Predicted class name: D2
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.0015
+  Class 1 (D2): 0.9983
+  Class 2 (D3): 0.0000
+  Class 3 (D4): 0.0000
+  Class 4 (D5): 0.0001
+  Class 5 (D6): 0.0000
+  Class 6 (D7): 0.0000
+  Class 7 (W): 0.0000
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 4
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 0.1562
+Test accuracy (fixed sample): 0.0000
+
+
+************************************************************
+Testing fine-tuning performance with 5 samples per class
+************************************************************
+Fine-tuning set: 40 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning ImprovedMLP on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 5, 1: 5, 2: 5, 3: 5, 4: 5, 5: 5, 6: 5, 7: 5}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 5 samples, need to generate 15 samples
+  Class 1: original 5 samples, need to generate 15 samples
+  Class 2: original 5 samples, need to generate 15 samples
+  Class 3: original 5 samples, need to generate 15 samples
+  Class 4: original 5 samples, need to generate 15 samples
+  Class 5: original 5 samples, need to generate 15 samples
+  Class 6: original 5 samples, need to generate 15 samples
+  Class 7: original 5 samples, need to generate 15 samples
+Data augmentation completed: 40 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 13.1412, Train Acc: 0.1187, LR: 0.001000
+Epoch [10/25], Train Loss: 12.4259, Train Acc: 0.1187, LR: 0.000250
+Epoch [15/25], Train Loss: 11.7936, Train Acc: 0.1250, LR: 0.000250
+Epoch [20/25], Train Loss: 11.3430, Train Acc: 0.1187, LR: 0.000125
+Epoch [25/25], Train Loss: 10.7645, Train Acc: 0.1125, LR: 0.000063
+
+Stage 2: Unfreeze all feature extractors (50 epochs)
+Epoch [5/50], Train Loss: 10.8582, Train Acc: 0.1375, LR: 0.000100
+Epoch [10/50], Train Loss: 10.4504, Train Acc: 0.1062, LR: 0.000050
+Epoch [15/50], Train Loss: 9.5498, Train Acc: 0.1313, LR: 0.000025
+Epoch [20/50], Train Loss: 9.4518, Train Acc: 0.1250, LR: 0.000013
+Epoch [25/50], Train Loss: 9.1503, Train Acc: 0.1313, LR: 0.000013
+Epoch [30/50], Train Loss: 8.9950, Train Acc: 0.1250, LR: 0.000006
+Epoch [35/50], Train Loss: 8.6030, Train Acc: 0.1187, LR: 0.000003
+Epoch [40/50], Train Loss: 9.8184, Train Acc: 0.1125, LR: 0.000003
+Epoch [45/50], Train Loss: 9.1022, Train Acc: 0.1125, LR: 0.000002
+Epoch [50/50], Train Loss: 9.3181, Train Acc: 0.1125, LR: 0.000001
+
+Test results for fixed test sample (index 0):
+Model predicted label: 1
+True label: 0
+Prediction correct: No
+Predicted class name: D2
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.0010
+  Class 1 (D2): 0.9989
+  Class 2 (D3): 0.0000
+  Class 3 (D4): 0.0000
+  Class 4 (D5): 0.0001
+  Class 5 (D6): 0.0000
+  Class 6 (D7): 0.0000
+  Class 7 (W): 0.0000
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 5
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 0.1437
+Test accuracy (fixed sample): 0.0000
+
+============================================================
+ImprovedMLP - Detailed test information with 5 samples per class:
+============================================================
+Fixed test sample index: 0
+True label of test sample: 0 (D1)
+Model predicted label: 1 (D2)
+Prediction probability: 0.9989
+Detailed report saved to: fixed_sample_test_ImprovedMLP_5samples.txt
+
+================================================================================
+Experimenting with model: ImprovedCNN1D
+================================================================================
+
+================================================================================================================================================================
+Pretraining ImprovedCNN1D on source domain (0050 material)
+================================================================================================================================================================
+Epoch [20/250], Loss: 0.0257, Train Acc: 0.9942
+Epoch [40/250], Loss: 0.0134, Train Acc: 0.9967
+Epoch [60/250], Loss: 0.0075, Train Acc: 0.9983
+Epoch [80/250], Loss: 0.0142, Train Acc: 0.9967
+Epoch [100/250], Loss: 0.0003, Train Acc: 1.0000
+Epoch [120/250], Loss: 0.0065, Train Acc: 0.9983
+Epoch [140/250], Loss: 0.0004, Train Acc: 1.0000
+Epoch [160/250], Loss: 0.0001, Train Acc: 1.0000
+Epoch [180/250], Loss: 0.0003, Train Acc: 1.0000
+Epoch [200/250], Loss: 0.0000, Train Acc: 1.0000
+Epoch [220/250], Loss: 0.0000, Train Acc: 1.0000
+Epoch [240/250], Loss: 0.0000, Train Acc: 1.0000
+
+Pretraining completed! Best training accuracy: 1.0000
+Model saved to: ./pretrained_models/ImprovedCNN1D_pretrained.pth
+
+
+************************************************************
+Testing fine-tuning performance with 1 samples per class
+************************************************************
+Fine-tuning set: 8 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning ImprovedCNN1D on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 1 samples, need to generate 19 samples
+  Class 1: original 1 samples, need to generate 19 samples
+  Class 2: original 1 samples, need to generate 19 samples
+  Class 3: original 1 samples, need to generate 19 samples
+  Class 4: original 1 samples, need to generate 19 samples
+  Class 5: original 1 samples, need to generate 19 samples
+  Class 6: original 1 samples, need to generate 19 samples
+  Class 7: original 1 samples, need to generate 19 samples
+Data augmentation completed: 8 -> 112 samples
+After augmentation, fine-tuning set: 112 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 3.5293, Train Acc: 0.3393, LR: 0.001000
+Epoch [10/25], Train Loss: 1.0021, Train Acc: 0.6339, LR: 0.001000
+Epoch [15/25], Train Loss: 0.4837, Train Acc: 0.8125, LR: 0.001000
+Epoch [20/25], Train Loss: 0.2977, Train Acc: 0.9196, LR: 0.001000
+Epoch [25/25], Train Loss: 0.1432, Train Acc: 0.9732, LR: 0.001000
+
+Stage 2: Unfreeze last 2 convolutional blocks (50 epochs)
+Epoch [5/50], Train Loss: 0.0415, Train Acc: 1.0000, LR: 0.000100
+Epoch [10/50], Train Loss: 0.0214, Train Acc: 1.0000, LR: 0.000050
+Epoch [15/50], Train Loss: 0.0173, Train Acc: 1.0000, LR: 0.000050
+Epoch [20/50], Train Loss: 0.0143, Train Acc: 1.0000, LR: 0.000025
+Epoch [25/50], Train Loss: 0.0487, Train Acc: 0.9911, LR: 0.000013
+Epoch [30/50], Train Loss: 0.0107, Train Acc: 1.0000, LR: 0.000006
+Epoch [35/50], Train Loss: 0.0153, Train Acc: 1.0000, LR: 0.000003
+Epoch [40/50], Train Loss: 0.0099, Train Acc: 1.0000, LR: 0.000002
+Epoch [45/50], Train Loss: 0.0095, Train Acc: 1.0000, LR: 0.000002
+Epoch [50/50], Train Loss: 0.0071, Train Acc: 1.0000, LR: 0.000001
+
+Stage 3: Unfreeze all layers (50 epochs)
+Epoch [5/50], Train Loss: 0.0105, Train Acc: 1.0000, LR: 0.000010
+Epoch [10/50], Train Loss: 0.0225, Train Acc: 0.9911, LR: 0.000005
+Epoch [15/50], Train Loss: 0.0097, Train Acc: 1.0000, LR: 0.000003
+Epoch [20/50], Train Loss: 0.0106, Train Acc: 1.0000, LR: 0.000001
+Epoch [25/50], Train Loss: 0.0113, Train Acc: 1.0000, LR: 0.000001
+Epoch [30/50], Train Loss: 0.0131, Train Acc: 1.0000, LR: 0.000001
+Epoch [35/50], Train Loss: 0.0200, Train Acc: 1.0000, LR: 0.000000
+Epoch [40/50], Train Loss: 0.0090, Train Acc: 1.0000, LR: 0.000000
+Epoch [45/50], Train Loss: 0.0101, Train Acc: 1.0000, LR: 0.000000
+Epoch [50/50], Train Loss: 0.0125, Train Acc: 1.0000, LR: 0.000000
+
+Test results for fixed test sample (index 0):
+Model predicted label: 0
+True label: 0
+Prediction correct: Yes
+Predicted class name: D1
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.9923
+  Class 1 (D2): 0.0060
+  Class 2 (D3): 0.0001
+  Class 3 (D4): 0.0008
+  Class 4 (D5): 0.0000
+  Class 5 (D6): 0.0000
+  Class 6 (D7): 0.0003
+  Class 7 (W): 0.0005
+
+Test accuracy (based on fixed single sample): 1.0000
+
+Results summary:
+Fine-tuning samples per class: 1
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 1.0000
+Test accuracy (fixed sample): 1.0000
+
+
+************************************************************
+Testing fine-tuning performance with 2 samples per class
+************************************************************
+Fine-tuning set: 16 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning ImprovedCNN1D on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 7: 2}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 2 samples, need to generate 18 samples
+  Class 1: original 2 samples, need to generate 18 samples
+  Class 2: original 2 samples, need to generate 18 samples
+  Class 3: original 2 samples, need to generate 18 samples
+  Class 4: original 2 samples, need to generate 18 samples
+  Class 5: original 2 samples, need to generate 18 samples
+  Class 6: original 2 samples, need to generate 18 samples
+  Class 7: original 2 samples, need to generate 18 samples
+Data augmentation completed: 16 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 3.0298, Train Acc: 0.3563, LR: 0.001000
+Epoch [10/25], Train Loss: 0.7741, Train Acc: 0.7063, LR: 0.001000
+Epoch [15/25], Train Loss: 0.4460, Train Acc: 0.8438, LR: 0.001000
+Epoch [20/25], Train Loss: 0.2947, Train Acc: 0.9062, LR: 0.001000
+Epoch [25/25], Train Loss: 0.2776, Train Acc: 0.9125, LR: 0.000500
+
+Stage 2: Unfreeze last 2 convolutional blocks (50 epochs)
+Epoch [5/50], Train Loss: 0.1051, Train Acc: 0.9750, LR: 0.000100
+Epoch [10/50], Train Loss: 0.0410, Train Acc: 0.9938, LR: 0.000050
+Epoch [15/50], Train Loss: 0.0307, Train Acc: 0.9938, LR: 0.000050
+Epoch [20/50], Train Loss: 0.0581, Train Acc: 0.9750, LR: 0.000025
+Epoch [25/50], Train Loss: 0.0450, Train Acc: 0.9938, LR: 0.000013
+Epoch [30/50], Train Loss: 0.0310, Train Acc: 1.0000, LR: 0.000013
+Epoch [35/50], Train Loss: 0.0357, Train Acc: 0.9938, LR: 0.000006
+Epoch [40/50], Train Loss: 0.0406, Train Acc: 0.9938, LR: 0.000003
+Epoch [45/50], Train Loss: 0.0524, Train Acc: 0.9875, LR: 0.000002
+Epoch [50/50], Train Loss: 0.0268, Train Acc: 0.9938, LR: 0.000001
+
+Stage 3: Unfreeze all layers (50 epochs)
+Epoch [5/50], Train Loss: 0.0193, Train Acc: 1.0000, LR: 0.000010
+Epoch [10/50], Train Loss: 0.0278, Train Acc: 1.0000, LR: 0.000005
+Epoch [15/50], Train Loss: 0.0356, Train Acc: 0.9875, LR: 0.000003
+Epoch [20/50], Train Loss: 0.0206, Train Acc: 0.9938, LR: 0.000001
+Epoch [25/50], Train Loss: 0.0205, Train Acc: 1.0000, LR: 0.000001
+Epoch [30/50], Train Loss: 0.0261, Train Acc: 1.0000, LR: 0.000001
+Epoch [35/50], Train Loss: 0.0214, Train Acc: 1.0000, LR: 0.000000
+Epoch [40/50], Train Loss: 0.0195, Train Acc: 1.0000, LR: 0.000000
+Epoch [45/50], Train Loss: 0.0149, Train Acc: 1.0000, LR: 0.000000
+Epoch [50/50], Train Loss: 0.0330, Train Acc: 0.9875, LR: 0.000000
+
+Test results for fixed test sample (index 0):
+Model predicted label: 0
+True label: 0
+Prediction correct: Yes
+Predicted class name: D1
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.9220
+  Class 1 (D2): 0.0552
+  Class 2 (D3): 0.0005
+  Class 3 (D4): 0.0015
+  Class 4 (D5): 0.0000
+  Class 5 (D6): 0.0002
+  Class 6 (D7): 0.0003
+  Class 7 (W): 0.0204
+
+Test accuracy (based on fixed single sample): 1.0000
+
+Results summary:
+Fine-tuning samples per class: 2
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 1.0000
+Test accuracy (fixed sample): 1.0000
+
+
+************************************************************
+Testing fine-tuning performance with 3 samples per class
+************************************************************
+Fine-tuning set: 24 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning ImprovedCNN1D on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 3, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 3 samples, need to generate 17 samples
+  Class 1: original 3 samples, need to generate 17 samples
+  Class 2: original 3 samples, need to generate 17 samples
+  Class 3: original 3 samples, need to generate 17 samples
+  Class 4: original 3 samples, need to generate 17 samples
+  Class 5: original 3 samples, need to generate 17 samples
+  Class 6: original 3 samples, need to generate 17 samples
+  Class 7: original 3 samples, need to generate 17 samples
+Data augmentation completed: 24 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 3.4467, Train Acc: 0.3000, LR: 0.001000
+Epoch [10/25], Train Loss: 1.4025, Train Acc: 0.4500, LR: 0.001000
+Epoch [15/25], Train Loss: 0.8295, Train Acc: 0.6937, LR: 0.001000
+Epoch [20/25], Train Loss: 0.5926, Train Acc: 0.8125, LR: 0.001000
+Epoch [25/25], Train Loss: 0.4866, Train Acc: 0.8063, LR: 0.001000
+
+Stage 2: Unfreeze last 2 convolutional blocks (50 epochs)
+Epoch [5/50], Train Loss: 0.2101, Train Acc: 0.9625, LR: 0.000100
+Epoch [10/50], Train Loss: 0.0996, Train Acc: 0.9875, LR: 0.000100
+Epoch [15/50], Train Loss: 0.0789, Train Acc: 0.9875, LR: 0.000100
+Epoch [20/50], Train Loss: 0.0476, Train Acc: 0.9938, LR: 0.000100
+Epoch [25/50], Train Loss: 0.0359, Train Acc: 1.0000, LR: 0.000050
+Epoch [30/50], Train Loss: 0.0603, Train Acc: 0.9875, LR: 0.000050
+Epoch [35/50], Train Loss: 0.0337, Train Acc: 1.0000, LR: 0.000025
+Epoch [40/50], Train Loss: 0.0170, Train Acc: 1.0000, LR: 0.000013
+Epoch [45/50], Train Loss: 0.0366, Train Acc: 0.9938, LR: 0.000006
+Epoch [50/50], Train Loss: 0.0367, Train Acc: 0.9875, LR: 0.000003
+
+Stage 3: Unfreeze all layers (50 epochs)
+Epoch [5/50], Train Loss: 0.0219, Train Acc: 1.0000, LR: 0.000010
+Epoch [10/50], Train Loss: 0.0254, Train Acc: 1.0000, LR: 0.000010
+Epoch [15/50], Train Loss: 0.0151, Train Acc: 1.0000, LR: 0.000005
+Epoch [20/50], Train Loss: 0.0202, Train Acc: 1.0000, LR: 0.000003
+Epoch [25/50], Train Loss: 0.0148, Train Acc: 1.0000, LR: 0.000001
+Epoch [30/50], Train Loss: 0.0113, Train Acc: 1.0000, LR: 0.000001
+Epoch [35/50], Train Loss: 0.0161, Train Acc: 1.0000, LR: 0.000000
+Epoch [40/50], Train Loss: 0.0159, Train Acc: 1.0000, LR: 0.000000
+Epoch [45/50], Train Loss: 0.0229, Train Acc: 1.0000, LR: 0.000000
+Epoch [50/50], Train Loss: 0.0283, Train Acc: 1.0000, LR: 0.000000
+
+Test results for fixed test sample (index 0):
+Model predicted label: 0
+True label: 0
+Prediction correct: Yes
+Predicted class name: D1
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.8892
+  Class 1 (D2): 0.0574
+  Class 2 (D3): 0.0212
+  Class 3 (D4): 0.0315
+  Class 4 (D5): 0.0000
+  Class 5 (D6): 0.0000
+  Class 6 (D7): 0.0000
+  Class 7 (W): 0.0006
+
+Test accuracy (based on fixed single sample): 1.0000
+
+Results summary:
+Fine-tuning samples per class: 3
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 1.0000
+Test accuracy (fixed sample): 1.0000
+
+
+************************************************************
+Testing fine-tuning performance with 4 samples per class
+************************************************************
+Fine-tuning set: 32 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning ImprovedCNN1D on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4, 6: 4, 7: 4}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 4 samples, need to generate 16 samples
+  Class 1: original 4 samples, need to generate 16 samples
+  Class 2: original 4 samples, need to generate 16 samples
+  Class 3: original 4 samples, need to generate 16 samples
+  Class 4: original 4 samples, need to generate 16 samples
+  Class 5: original 4 samples, need to generate 16 samples
+  Class 6: original 4 samples, need to generate 16 samples
+  Class 7: original 4 samples, need to generate 16 samples
+Data augmentation completed: 32 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 3.5794, Train Acc: 0.2250, LR: 0.001000
+Epoch [10/25], Train Loss: 1.5026, Train Acc: 0.4188, LR: 0.001000
+Epoch [15/25], Train Loss: 1.0953, Train Acc: 0.5687, LR: 0.001000
+Epoch [20/25], Train Loss: 0.8543, Train Acc: 0.7063, LR: 0.001000
+Epoch [25/25], Train Loss: 0.6520, Train Acc: 0.7937, LR: 0.001000
+
+Stage 2: Unfreeze last 2 convolutional blocks (50 epochs)
+Epoch [5/50], Train Loss: 0.4099, Train Acc: 0.8750, LR: 0.000100
+Epoch [10/50], Train Loss: 0.2327, Train Acc: 0.9500, LR: 0.000100
+Epoch [15/50], Train Loss: 0.1496, Train Acc: 0.9875, LR: 0.000100
+Epoch [20/50], Train Loss: 0.1417, Train Acc: 0.9688, LR: 0.000100
+Epoch [25/50], Train Loss: 0.0894, Train Acc: 0.9875, LR: 0.000050
+Epoch [30/50], Train Loss: 0.0814, Train Acc: 0.9875, LR: 0.000050
+Epoch [35/50], Train Loss: 0.0409, Train Acc: 1.0000, LR: 0.000025
+Epoch [40/50], Train Loss: 0.0516, Train Acc: 0.9875, LR: 0.000025
+Epoch [45/50], Train Loss: 0.0636, Train Acc: 0.9938, LR: 0.000013
+Epoch [50/50], Train Loss: 0.0525, Train Acc: 1.0000, LR: 0.000006
+
+Stage 3: Unfreeze all layers (50 epochs)
+Epoch [5/50], Train Loss: 0.0451, Train Acc: 1.0000, LR: 0.000010
+Epoch [10/50], Train Loss: 0.0526, Train Acc: 0.9938, LR: 0.000010
+Epoch [15/50], Train Loss: 0.0518, Train Acc: 0.9938, LR: 0.000005
+Epoch [20/50], Train Loss: 0.0474, Train Acc: 0.9938, LR: 0.000003
+Epoch [25/50], Train Loss: 0.0613, Train Acc: 0.9875, LR: 0.000001
+Epoch [30/50], Train Loss: 0.0220, Train Acc: 1.0000, LR: 0.000001
+Epoch [35/50], Train Loss: 0.0436, Train Acc: 0.9938, LR: 0.000000
+Epoch [40/50], Train Loss: 0.0617, Train Acc: 0.9875, LR: 0.000000
+Epoch [45/50], Train Loss: 0.0440, Train Acc: 1.0000, LR: 0.000000
+Epoch [50/50], Train Loss: 0.0481, Train Acc: 0.9875, LR: 0.000000
+
+Test results for fixed test sample (index 0):
+Model predicted label: 0
+True label: 0
+Prediction correct: Yes
+Predicted class name: D1
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.8329
+  Class 1 (D2): 0.1381
+  Class 2 (D3): 0.0007
+  Class 3 (D4): 0.0017
+  Class 4 (D5): 0.0000
+  Class 5 (D6): 0.0000
+  Class 6 (D7): 0.0000
+  Class 7 (W): 0.0266
+
+Test accuracy (based on fixed single sample): 1.0000
+
+Results summary:
+Fine-tuning samples per class: 4
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 1.0000
+Test accuracy (fixed sample): 1.0000
+
+
+************************************************************
+Testing fine-tuning performance with 5 samples per class
+************************************************************
+Fine-tuning set: 40 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning ImprovedCNN1D on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 5, 1: 5, 2: 5, 3: 5, 4: 5, 5: 5, 6: 5, 7: 5}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 5 samples, need to generate 15 samples
+  Class 1: original 5 samples, need to generate 15 samples
+  Class 2: original 5 samples, need to generate 15 samples
+  Class 3: original 5 samples, need to generate 15 samples
+  Class 4: original 5 samples, need to generate 15 samples
+  Class 5: original 5 samples, need to generate 15 samples
+  Class 6: original 5 samples, need to generate 15 samples
+  Class 7: original 5 samples, need to generate 15 samples
+Data augmentation completed: 40 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 4.2632, Train Acc: 0.1562, LR: 0.001000
+Epoch [10/25], Train Loss: 1.6495, Train Acc: 0.3875, LR: 0.001000
+Epoch [15/25], Train Loss: 1.1636, Train Acc: 0.5250, LR: 0.001000
+Epoch [20/25], Train Loss: 0.9797, Train Acc: 0.6438, LR: 0.001000
+Epoch [25/25], Train Loss: 0.8178, Train Acc: 0.6937, LR: 0.001000
+
+Stage 2: Unfreeze last 2 convolutional blocks (50 epochs)
+Epoch [5/50], Train Loss: 0.6194, Train Acc: 0.7937, LR: 0.000100
+Epoch [10/50], Train Loss: 0.4131, Train Acc: 0.8625, LR: 0.000100
+Epoch [15/50], Train Loss: 0.3202, Train Acc: 0.8812, LR: 0.000100
+Epoch [20/50], Train Loss: 0.2613, Train Acc: 0.9313, LR: 0.000100
+Epoch [25/50], Train Loss: 0.1926, Train Acc: 0.9437, LR: 0.000100
+Epoch [30/50], Train Loss: 0.1236, Train Acc: 0.9750, LR: 0.000100
+Epoch [35/50], Train Loss: 0.1036, Train Acc: 0.9750, LR: 0.000100
+Epoch [40/50], Train Loss: 0.0715, Train Acc: 0.9938, LR: 0.000050
+Epoch [45/50], Train Loss: 0.0866, Train Acc: 0.9875, LR: 0.000050
+Epoch [50/50], Train Loss: 0.0510, Train Acc: 1.0000, LR: 0.000025
+
+Stage 3: Unfreeze all layers (50 epochs)
+Epoch [5/50], Train Loss: 0.0691, Train Acc: 0.9812, LR: 0.000010
+Epoch [10/50], Train Loss: 0.0269, Train Acc: 1.0000, LR: 0.000005
+Epoch [15/50], Train Loss: 0.0438, Train Acc: 1.0000, LR: 0.000003
+Epoch [20/50], Train Loss: 0.0717, Train Acc: 0.9812, LR: 0.000003
+Epoch [25/50], Train Loss: 0.0399, Train Acc: 1.0000, LR: 0.000001
+Epoch [30/50], Train Loss: 0.0530, Train Acc: 0.9750, LR: 0.000001
+Epoch [35/50], Train Loss: 0.0655, Train Acc: 0.9938, LR: 0.000000
+Epoch [40/50], Train Loss: 0.0637, Train Acc: 0.9750, LR: 0.000000
+Epoch [45/50], Train Loss: 0.0388, Train Acc: 0.9938, LR: 0.000000
+Epoch [50/50], Train Loss: 0.0647, Train Acc: 0.9875, LR: 0.000000
+
+Test results for fixed test sample (index 0):
+Model predicted label: 0
+True label: 0
+Prediction correct: Yes
+Predicted class name: D1
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.4989
+  Class 1 (D2): 0.1070
+  Class 2 (D3): 0.0006
+  Class 3 (D4): 0.0441
+  Class 4 (D5): 0.0002
+  Class 5 (D6): 0.0005
+  Class 6 (D7): 0.0010
+  Class 7 (W): 0.3477
+
+Test accuracy (based on fixed single sample): 1.0000
+
+Results summary:
+Fine-tuning samples per class: 5
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 1.0000
+Test accuracy (fixed sample): 1.0000
+
+============================================================
+ImprovedCNN1D - Detailed test information with 5 samples per class:
+============================================================
+Fixed test sample index: 0
+True label of test sample: 0 (D1)
+Model predicted label: 0 (D1)
+Prediction probability: 0.4989
+Detailed report saved to: fixed_sample_test_ImprovedCNN1D_5samples.txt
+
+
+************************************************************
+Testing fine-tuning performance with 6 samples per class
+************************************************************
+Fine-tuning set: 48 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning ImprovedCNN1D on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 6, 1: 6, 2: 6, 3: 6, 4: 6, 5: 6, 6: 6, 7: 6}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 6 samples, need to generate 14 samples
+  Class 1: original 6 samples, need to generate 14 samples
+  Class 2: original 6 samples, need to generate 14 samples
+  Class 3: original 6 samples, need to generate 14 samples
+  Class 4: original 6 samples, need to generate 14 samples
+  Class 5: original 6 samples, need to generate 14 samples
+  Class 6: original 6 samples, need to generate 14 samples
+  Class 7: original 6 samples, need to generate 14 samples
+Data augmentation completed: 48 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 3.8664, Train Acc: 0.1688, LR: 0.001000
+Epoch [10/25], Train Loss: 1.7779, Train Acc: 0.3812, LR: 0.001000
+Epoch [15/25], Train Loss: 1.1296, Train Acc: 0.5563, LR: 0.001000
+Epoch [20/25], Train Loss: 1.0581, Train Acc: 0.5875, LR: 0.001000
+Epoch [25/25], Train Loss: 0.8726, Train Acc: 0.7000, LR: 0.000500
+
+Stage 2: Unfreeze last 2 convolutional blocks (50 epochs)
+Epoch [5/50], Train Loss: 0.5389, Train Acc: 0.8500, LR: 0.000100
+Epoch [10/50], Train Loss: 0.4116, Train Acc: 0.8688, LR: 0.000100
+Epoch [15/50], Train Loss: 0.2615, Train Acc: 0.9250, LR: 0.000100
+Epoch [20/50], Train Loss: 0.1733, Train Acc: 0.9812, LR: 0.000050
+Epoch [25/50], Train Loss: 0.1852, Train Acc: 0.9563, LR: 0.000050
+Epoch [30/50], Train Loss: 0.0986, Train Acc: 1.0000, LR: 0.000025
+Epoch [35/50], Train Loss: 0.1387, Train Acc: 0.9750, LR: 0.000025
+Epoch [40/50], Train Loss: 0.1389, Train Acc: 0.9688, LR: 0.000013
+Epoch [45/50], Train Loss: 0.1020, Train Acc: 1.0000, LR: 0.000006
+Epoch [50/50], Train Loss: 0.0998, Train Acc: 0.9938, LR: 0.000003
+
+Stage 3: Unfreeze all layers (50 epochs)
+Epoch [5/50], Train Loss: 0.1116, Train Acc: 0.9750, LR: 0.000010
+Epoch [10/50], Train Loss: 0.1005, Train Acc: 0.9812, LR: 0.000005
+Epoch [15/50], Train Loss: 0.1112, Train Acc: 0.9875, LR: 0.000003
+Epoch [20/50], Train Loss: 0.1008, Train Acc: 0.9812, LR: 0.000001
+Epoch [25/50], Train Loss: 0.1166, Train Acc: 0.9750, LR: 0.000001
+Epoch [30/50], Train Loss: 0.0966, Train Acc: 0.9812, LR: 0.000001
+Epoch [35/50], Train Loss: 0.1135, Train Acc: 0.9812, LR: 0.000001
+Epoch [40/50], Train Loss: 0.0895, Train Acc: 0.9875, LR: 0.000000
+Epoch [45/50], Train Loss: 0.0811, Train Acc: 0.9812, LR: 0.000000
+Epoch [50/50], Train Loss: 0.0845, Train Acc: 0.9875, LR: 0.000000
+
+Test results for fixed test sample (index 0):
+Model predicted label: 7
+True label: 0
+Prediction correct: No
+Predicted class name: W
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.3352
+  Class 1 (D2): 0.2088
+  Class 2 (D3): 0.0131
+  Class 3 (D4): 0.0679
+  Class 4 (D5): 0.0001
+  Class 5 (D6): 0.0010
+  Class 6 (D7): 0.0020
+  Class 7 (W): 0.3718
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 6
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 1.0000
+Test accuracy (fixed sample): 0.0000
+
+
+************************************************************
+Testing fine-tuning performance with 7 samples per class
+************************************************************
+Fine-tuning set: 56 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning ImprovedCNN1D on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 7, 1: 7, 2: 7, 3: 7, 4: 7, 5: 7, 6: 7, 7: 7}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 7 samples, need to generate 13 samples
+  Class 1: original 7 samples, need to generate 13 samples
+  Class 2: original 7 samples, need to generate 13 samples
+  Class 3: original 7 samples, need to generate 13 samples
+  Class 4: original 7 samples, need to generate 13 samples
+  Class 5: original 7 samples, need to generate 13 samples
+  Class 6: original 7 samples, need to generate 13 samples
+  Class 7: original 7 samples, need to generate 13 samples
+Data augmentation completed: 56 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 3.9742, Train Acc: 0.1375, LR: 0.001000
+Epoch [10/25], Train Loss: 1.5016, Train Acc: 0.3937, LR: 0.001000
+Epoch [15/25], Train Loss: 1.1577, Train Acc: 0.5188, LR: 0.001000
+Epoch [20/25], Train Loss: 0.9854, Train Acc: 0.6250, LR: 0.001000
+Epoch [25/25], Train Loss: 0.9436, Train Acc: 0.6500, LR: 0.000500
+
+Stage 2: Unfreeze last 2 convolutional blocks (50 epochs)
+Epoch [5/50], Train Loss: 0.6444, Train Acc: 0.7438, LR: 0.000100
+Epoch [10/50], Train Loss: 0.4586, Train Acc: 0.8375, LR: 0.000100
+Epoch [15/50], Train Loss: 0.3309, Train Acc: 0.9187, LR: 0.000100
+Epoch [20/50], Train Loss: 0.2335, Train Acc: 0.9500, LR: 0.000100
+Epoch [25/50], Train Loss: 0.1491, Train Acc: 0.9812, LR: 0.000100
+Epoch [30/50], Train Loss: 0.1579, Train Acc: 0.9625, LR: 0.000100
+Epoch [35/50], Train Loss: 0.0827, Train Acc: 1.0000, LR: 0.000050
+Epoch [40/50], Train Loss: 0.0868, Train Acc: 0.9875, LR: 0.000050
+Epoch [45/50], Train Loss: 0.0970, Train Acc: 0.9938, LR: 0.000025
+Epoch [50/50], Train Loss: 0.0696, Train Acc: 0.9938, LR: 0.000013
+
+Stage 3: Unfreeze all layers (50 epochs)
+Epoch [5/50], Train Loss: 0.0762, Train Acc: 0.9875, LR: 0.000010
+Epoch [10/50], Train Loss: 0.0641, Train Acc: 0.9938, LR: 0.000005
+Epoch [15/50], Train Loss: 0.0735, Train Acc: 0.9812, LR: 0.000003
+Epoch [20/50], Train Loss: 0.0721, Train Acc: 0.9812, LR: 0.000001
+Epoch [25/50], Train Loss: 0.0620, Train Acc: 1.0000, LR: 0.000001
+Epoch [30/50], Train Loss: 0.0640, Train Acc: 0.9875, LR: 0.000001
+Epoch [35/50], Train Loss: 0.0674, Train Acc: 0.9938, LR: 0.000000
+Epoch [40/50], Train Loss: 0.0788, Train Acc: 0.9938, LR: 0.000000
+Epoch [45/50], Train Loss: 0.0600, Train Acc: 1.0000, LR: 0.000000
+Epoch [50/50], Train Loss: 0.0555, Train Acc: 0.9812, LR: 0.000000
+
+Test results for fixed test sample (index 0):
+Model predicted label: 7
+True label: 0
+Prediction correct: No
+Predicted class name: W
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.2109
+  Class 1 (D2): 0.1689
+  Class 2 (D3): 0.0047
+  Class 3 (D4): 0.0567
+  Class 4 (D5): 0.0000
+  Class 5 (D6): 0.0006
+  Class 6 (D7): 0.0009
+  Class 7 (W): 0.5573
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 7
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 1.0000
+Test accuracy (fixed sample): 0.0000
+
+
+************************************************************
+Testing fine-tuning performance with 8 samples per class
+************************************************************
+Fine-tuning set: 64 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning ImprovedCNN1D on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 8, 1: 8, 2: 8, 3: 8, 4: 8, 5: 8, 6: 8, 7: 8}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 8 samples, need to generate 12 samples
+  Class 1: original 8 samples, need to generate 12 samples
+  Class 2: original 8 samples, need to generate 12 samples
+  Class 3: original 8 samples, need to generate 12 samples
+  Class 4: original 8 samples, need to generate 12 samples
+  Class 5: original 8 samples, need to generate 12 samples
+  Class 6: original 8 samples, need to generate 12 samples
+  Class 7: original 8 samples, need to generate 12 samples
+Data augmentation completed: 64 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 3.8997, Train Acc: 0.1875, LR: 0.001000
+Epoch [10/25], Train Loss: 1.5521, Train Acc: 0.3312, LR: 0.001000
+Epoch [15/25], Train Loss: 1.2826, Train Acc: 0.5188, LR: 0.001000
+Epoch [20/25], Train Loss: 1.0438, Train Acc: 0.6125, LR: 0.001000
+Epoch [25/25], Train Loss: 0.9055, Train Acc: 0.6750, LR: 0.001000
+
+Stage 2: Unfreeze last 2 convolutional blocks (50 epochs)
+Epoch [5/50], Train Loss: 0.6031, Train Acc: 0.8063, LR: 0.000100
+Epoch [10/50], Train Loss: 0.4290, Train Acc: 0.9062, LR: 0.000100
+Epoch [15/50], Train Loss: 0.3486, Train Acc: 0.8938, LR: 0.000100
+Epoch [20/50], Train Loss: 0.2689, Train Acc: 0.9250, LR: 0.000100
+Epoch [25/50], Train Loss: 0.1893, Train Acc: 0.9688, LR: 0.000100
+Epoch [30/50], Train Loss: 0.1274, Train Acc: 0.9750, LR: 0.000100
+Epoch [35/50], Train Loss: 0.0858, Train Acc: 0.9875, LR: 0.000050
+Epoch [40/50], Train Loss: 0.0668, Train Acc: 0.9938, LR: 0.000050
+Epoch [45/50], Train Loss: 0.0645, Train Acc: 0.9938, LR: 0.000025
+Epoch [50/50], Train Loss: 0.0800, Train Acc: 0.9938, LR: 0.000013
+
+Stage 3: Unfreeze all layers (50 epochs)
+Epoch [5/50], Train Loss: 0.0581, Train Acc: 1.0000, LR: 0.000010
+Epoch [10/50], Train Loss: 0.0734, Train Acc: 0.9688, LR: 0.000005
+Epoch [15/50], Train Loss: 0.0593, Train Acc: 1.0000, LR: 0.000003
+Epoch [20/50], Train Loss: 0.0741, Train Acc: 0.9875, LR: 0.000001
+Epoch [25/50], Train Loss: 0.0645, Train Acc: 0.9938, LR: 0.000001
+Epoch [30/50], Train Loss: 0.0449, Train Acc: 1.0000, LR: 0.000001
+Epoch [35/50], Train Loss: 0.1262, Train Acc: 0.9625, LR: 0.000000
+Epoch [40/50], Train Loss: 0.0503, Train Acc: 0.9938, LR: 0.000000
+Epoch [45/50], Train Loss: 0.0544, Train Acc: 1.0000, LR: 0.000000
+Epoch [50/50], Train Loss: 0.0535, Train Acc: 1.0000, LR: 0.000000
+
+Test results for fixed test sample (index 0):
+Model predicted label: 7
+True label: 0
+Prediction correct: No
+Predicted class name: W
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.2848
+  Class 1 (D2): 0.1678
+  Class 2 (D3): 0.0381
+  Class 3 (D4): 0.1080
+  Class 4 (D5): 0.0000
+  Class 5 (D6): 0.0004
+  Class 6 (D7): 0.0006
+  Class 7 (W): 0.4003
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 8
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 1.0000
+Test accuracy (fixed sample): 0.0000
+
+================================================================================
+Experimenting with model: Transformer
+================================================================================
+
+================================================================================================================================================================
+Pretraining Transformer on source domain (0050 material)
+================================================================================================================================================================
+Epoch [20/250], Loss: 0.3263, Train Acc: 0.8882
+Epoch [40/250], Loss: 0.2290, Train Acc: 0.9249
+Epoch [60/250], Loss: 0.2073, Train Acc: 0.9358
+Epoch [80/250], Loss: 0.1401, Train Acc: 0.9608
+Epoch [100/250], Loss: 0.0948, Train Acc: 0.9775
+Epoch [120/250], Loss: 0.1053, Train Acc: 0.9791
+Epoch [140/250], Loss: 0.0922, Train Acc: 0.9850
+Epoch [160/250], Loss: 0.0219, Train Acc: 0.9950
+Epoch [180/250], Loss: 0.0354, Train Acc: 0.9950
+Epoch [200/250], Loss: 0.0130, Train Acc: 0.9967
+Epoch [220/250], Loss: 0.0059, Train Acc: 0.9992
+Epoch [240/250], Loss: 0.0140, Train Acc: 0.9975
+
+Pretraining completed! Best training accuracy: 1.0000
+Model saved to: ./pretrained_models/Transformer_pretrained.pth
+
+
+************************************************************
+Testing fine-tuning performance with 1 samples per class
+************************************************************
+Fine-tuning set: 8 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning Transformer on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 1 samples, need to generate 19 samples
+  Class 1: original 1 samples, need to generate 19 samples
+  Class 2: original 1 samples, need to generate 19 samples
+  Class 3: original 1 samples, need to generate 19 samples
+  Class 4: original 1 samples, need to generate 19 samples
+  Class 5: original 1 samples, need to generate 19 samples
+  Class 6: original 1 samples, need to generate 19 samples
+  Class 7: original 1 samples, need to generate 19 samples
+Data augmentation completed: 8 -> 112 samples
+After augmentation, fine-tuning set: 112 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 9.8904, Train Acc: 0.1250, LR: 0.000500
+Epoch [10/25], Train Loss: 6.1279, Train Acc: 0.1250, LR: 0.000500
+Epoch [15/25], Train Loss: 4.1787, Train Acc: 0.1071, LR: 0.000250
+Epoch [20/25], Train Loss: 3.3349, Train Acc: 0.1161, LR: 0.000125
+Epoch [25/25], Train Loss: 3.6060, Train Acc: 0.1339, LR: 0.000063
+
+Stage 2: Unfreeze Transformer (50 epochs)
+Epoch [5/50], Train Loss: 2.5147, Train Acc: 0.0893, LR: 0.000100
+Epoch [10/50], Train Loss: 2.5392, Train Acc: 0.0982, LR: 0.000050
+Epoch [15/50], Train Loss: 2.4911, Train Acc: 0.1339, LR: 0.000050
+Epoch [20/50], Train Loss: 2.4203, Train Acc: 0.1250, LR: 0.000025
+Epoch [25/50], Train Loss: 2.3746, Train Acc: 0.1250, LR: 0.000025
+Epoch [30/50], Train Loss: 2.4156, Train Acc: 0.0804, LR: 0.000013
+Epoch [35/50], Train Loss: 2.2170, Train Acc: 0.1696, LR: 0.000006
+Epoch [40/50], Train Loss: 2.3745, Train Acc: 0.1071, LR: 0.000006
+Epoch [45/50], Train Loss: 2.3799, Train Acc: 0.1696, LR: 0.000003
+Epoch [50/50], Train Loss: 2.3829, Train Acc: 0.1161, LR: 0.000002
+
+Test results for fixed test sample (index 0):
+Model predicted label: 1
+True label: 0
+Prediction correct: No
+Predicted class name: D2
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.0921
+  Class 1 (D2): 0.1712
+  Class 2 (D3): 0.0753
+  Class 3 (D4): 0.1061
+  Class 4 (D5): 0.1442
+  Class 5 (D6): 0.1568
+  Class 6 (D7): 0.1134
+  Class 7 (W): 0.1410
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 1
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 0.1875
+Test accuracy (fixed sample): 0.0000
+
+
+************************************************************
+Testing fine-tuning performance with 2 samples per class
+************************************************************
+Fine-tuning set: 16 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning Transformer on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 7: 2}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 2 samples, need to generate 18 samples
+  Class 1: original 2 samples, need to generate 18 samples
+  Class 2: original 2 samples, need to generate 18 samples
+  Class 3: original 2 samples, need to generate 18 samples
+  Class 4: original 2 samples, need to generate 18 samples
+  Class 5: original 2 samples, need to generate 18 samples
+  Class 6: original 2 samples, need to generate 18 samples
+  Class 7: original 2 samples, need to generate 18 samples
+Data augmentation completed: 16 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 8.0833, Train Acc: 0.1250, LR: 0.000500
+Epoch [10/25], Train Loss: 4.2226, Train Acc: 0.1187, LR: 0.000250
+Epoch [15/25], Train Loss: 3.0033, Train Acc: 0.1313, LR: 0.000125
+Epoch [20/25], Train Loss: 2.7634, Train Acc: 0.1375, LR: 0.000063
+Epoch [25/25], Train Loss: 2.6197, Train Acc: 0.1562, LR: 0.000031
+
+Stage 2: Unfreeze Transformer (50 epochs)
+Epoch [5/50], Train Loss: 2.3544, Train Acc: 0.1500, LR: 0.000100
+Epoch [10/50], Train Loss: 2.3206, Train Acc: 0.1187, LR: 0.000100
+Epoch [15/50], Train Loss: 2.3458, Train Acc: 0.0938, LR: 0.000050
+Epoch [20/50], Train Loss: 2.1894, Train Acc: 0.1313, LR: 0.000025
+Epoch [25/50], Train Loss: 2.2143, Train Acc: 0.1688, LR: 0.000013
+Epoch [30/50], Train Loss: 2.2617, Train Acc: 0.1250, LR: 0.000013
+Epoch [35/50], Train Loss: 2.1695, Train Acc: 0.1625, LR: 0.000006
+Epoch [40/50], Train Loss: 2.2460, Train Acc: 0.1375, LR: 0.000003
+Epoch [45/50], Train Loss: 2.1774, Train Acc: 0.1125, LR: 0.000002
+Epoch [50/50], Train Loss: 2.1712, Train Acc: 0.1313, LR: 0.000001
+
+Test results for fixed test sample (index 0):
+Model predicted label: 4
+True label: 0
+Prediction correct: No
+Predicted class name: D5
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.1099
+  Class 1 (D2): 0.1086
+  Class 2 (D3): 0.0938
+  Class 3 (D4): 0.1229
+  Class 4 (D5): 0.1775
+  Class 5 (D6): 0.1301
+  Class 6 (D7): 0.1250
+  Class 7 (W): 0.1323
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 2
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 0.1750
+Test accuracy (fixed sample): 0.0000
+
+
+************************************************************
+Testing fine-tuning performance with 3 samples per class
+************************************************************
+Fine-tuning set: 24 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning Transformer on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 3, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 3 samples, need to generate 17 samples
+  Class 1: original 3 samples, need to generate 17 samples
+  Class 2: original 3 samples, need to generate 17 samples
+  Class 3: original 3 samples, need to generate 17 samples
+  Class 4: original 3 samples, need to generate 17 samples
+  Class 5: original 3 samples, need to generate 17 samples
+  Class 6: original 3 samples, need to generate 17 samples
+  Class 7: original 3 samples, need to generate 17 samples
+Data augmentation completed: 24 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 8.6251, Train Acc: 0.1187, LR: 0.000500
+Epoch [10/25], Train Loss: 4.3457, Train Acc: 0.1000, LR: 0.000500
+Epoch [15/25], Train Loss: 2.6473, Train Acc: 0.1313, LR: 0.000500
+Epoch [20/25], Train Loss: 2.2767, Train Acc: 0.0938, LR: 0.000500
+Epoch [25/25], Train Loss: 2.2506, Train Acc: 0.1125, LR: 0.000125
+
+Stage 2: Unfreeze Transformer (50 epochs)
+Epoch [5/50], Train Loss: 2.1749, Train Acc: 0.1187, LR: 0.000100
+Epoch [10/50], Train Loss: 2.1417, Train Acc: 0.1062, LR: 0.000100
+Epoch [15/50], Train Loss: 2.0987, Train Acc: 0.1125, LR: 0.000050
+Epoch [20/50], Train Loss: 2.1238, Train Acc: 0.1000, LR: 0.000050
+Epoch [25/50], Train Loss: 2.1041, Train Acc: 0.1250, LR: 0.000025
+Epoch [30/50], Train Loss: 2.0874, Train Acc: 0.1500, LR: 0.000025
+Epoch [35/50], Train Loss: 2.1059, Train Acc: 0.1375, LR: 0.000013
+Epoch [40/50], Train Loss: 2.1453, Train Acc: 0.1125, LR: 0.000006
+Epoch [45/50], Train Loss: 2.0968, Train Acc: 0.1500, LR: 0.000003
+Epoch [50/50], Train Loss: 2.0743, Train Acc: 0.1750, LR: 0.000002
+
+Test results for fixed test sample (index 0):
+Model predicted label: 4
+True label: 0
+Prediction correct: No
+Predicted class name: D5
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.1296
+  Class 1 (D2): 0.0964
+  Class 2 (D3): 0.1113
+  Class 3 (D4): 0.1310
+  Class 4 (D5): 0.1538
+  Class 5 (D6): 0.1244
+  Class 6 (D7): 0.1450
+  Class 7 (W): 0.1084
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 3
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 0.1812
+Test accuracy (fixed sample): 0.0000
+
+
+************************************************************
+Testing fine-tuning performance with 4 samples per class
+************************************************************
+Fine-tuning set: 32 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning Transformer on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4, 6: 4, 7: 4}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 4 samples, need to generate 16 samples
+  Class 1: original 4 samples, need to generate 16 samples
+  Class 2: original 4 samples, need to generate 16 samples
+  Class 3: original 4 samples, need to generate 16 samples
+  Class 4: original 4 samples, need to generate 16 samples
+  Class 5: original 4 samples, need to generate 16 samples
+  Class 6: original 4 samples, need to generate 16 samples
+  Class 7: original 4 samples, need to generate 16 samples
+Data augmentation completed: 32 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 8.7572, Train Acc: 0.1250, LR: 0.001000
+Epoch [10/25], Train Loss: 3.0402, Train Acc: 0.1125, LR: 0.001000
+Epoch [15/25], Train Loss: 2.2272, Train Acc: 0.1250, LR: 0.000500
+Epoch [20/25], Train Loss: 2.1595, Train Acc: 0.1187, LR: 0.000500
+Epoch [25/25], Train Loss: 2.2278, Train Acc: 0.1000, LR: 0.000250
+
+Stage 2: Unfreeze Transformer (50 epochs)
+Epoch [5/50], Train Loss: 2.1415, Train Acc: 0.1187, LR: 0.000100
+Epoch [10/50], Train Loss: 2.0783, Train Acc: 0.1250, LR: 0.000100
+Epoch [15/50], Train Loss: 2.1086, Train Acc: 0.1250, LR: 0.000100
+Epoch [20/50], Train Loss: 2.0843, Train Acc: 0.1375, LR: 0.000050
+Epoch [25/50], Train Loss: 2.1110, Train Acc: 0.1375, LR: 0.000025
+Epoch [30/50], Train Loss: 2.1143, Train Acc: 0.1562, LR: 0.000013
+Epoch [35/50], Train Loss: 2.1170, Train Acc: 0.1000, LR: 0.000013
+Epoch [40/50], Train Loss: 2.1381, Train Acc: 0.1187, LR: 0.000006
+Epoch [45/50], Train Loss: 2.0607, Train Acc: 0.1250, LR: 0.000003
+Epoch [50/50], Train Loss: 2.0970, Train Acc: 0.0875, LR: 0.000002
+
+Test results for fixed test sample (index 0):
+Model predicted label: 4
+True label: 0
+Prediction correct: No
+Predicted class name: D5
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.1373
+  Class 1 (D2): 0.1048
+  Class 2 (D3): 0.1040
+  Class 3 (D4): 0.1265
+  Class 4 (D5): 0.1536
+  Class 5 (D6): 0.1259
+  Class 6 (D7): 0.1317
+  Class 7 (W): 0.1162
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 4
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 0.1812
+Test accuracy (fixed sample): 0.0000
+
+
+************************************************************
+Testing fine-tuning performance with 5 samples per class
+************************************************************
+Fine-tuning set: 40 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning Transformer on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 5, 1: 5, 2: 5, 3: 5, 4: 5, 5: 5, 6: 5, 7: 5}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 5 samples, need to generate 15 samples
+  Class 1: original 5 samples, need to generate 15 samples
+  Class 2: original 5 samples, need to generate 15 samples
+  Class 3: original 5 samples, need to generate 15 samples
+  Class 4: original 5 samples, need to generate 15 samples
+  Class 5: original 5 samples, need to generate 15 samples
+  Class 6: original 5 samples, need to generate 15 samples
+  Class 7: original 5 samples, need to generate 15 samples
+Data augmentation completed: 40 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 8.7147, Train Acc: 0.1187, LR: 0.001000
+Epoch [10/25], Train Loss: 4.1443, Train Acc: 0.1437, LR: 0.000500
+Epoch [15/25], Train Loss: 2.8031, Train Acc: 0.1125, LR: 0.000250
+Epoch [20/25], Train Loss: 2.2348, Train Acc: 0.1500, LR: 0.000125
+Epoch [25/25], Train Loss: 2.4239, Train Acc: 0.1437, LR: 0.000063
+
+Stage 2: Unfreeze Transformer (50 epochs)
+Epoch [5/50], Train Loss: 2.2379, Train Acc: 0.1375, LR: 0.000100
+Epoch [10/50], Train Loss: 2.1161, Train Acc: 0.1562, LR: 0.000100
+Epoch [15/50], Train Loss: 2.1433, Train Acc: 0.1250, LR: 0.000050
+Epoch [20/50], Train Loss: 2.1638, Train Acc: 0.1125, LR: 0.000050
+Epoch [25/50], Train Loss: 2.1509, Train Acc: 0.1375, LR: 0.000025
+Epoch [30/50], Train Loss: 2.0969, Train Acc: 0.1688, LR: 0.000025
+Epoch [35/50], Train Loss: 2.1429, Train Acc: 0.1625, LR: 0.000025
+Epoch [40/50], Train Loss: 2.0939, Train Acc: 0.1125, LR: 0.000013
+Epoch [45/50], Train Loss: 2.0988, Train Acc: 0.1562, LR: 0.000006
+Epoch [50/50], Train Loss: 2.1328, Train Acc: 0.1625, LR: 0.000006
+
+Test results for fixed test sample (index 0):
+Model predicted label: 6
+True label: 0
+Prediction correct: No
+Predicted class name: D7
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.1136
+  Class 1 (D2): 0.0869
+  Class 2 (D3): 0.1082
+  Class 3 (D4): 0.1227
+  Class 4 (D5): 0.1580
+  Class 5 (D6): 0.1352
+  Class 6 (D7): 0.1625
+  Class 7 (W): 0.1128
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 5
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 0.1938
+Test accuracy (fixed sample): 0.0000
+
+============================================================
+Transformer - Detailed test information with 5 samples per class:
+============================================================
+Fixed test sample index: 0
+True label of test sample: 0 (D1)
+Model predicted label: 6 (D7)
+Prediction probability: 0.1625
+Detailed report saved to: fixed_sample_test_Transformer_5samples.txt
+
+
+************************************************************
+Testing fine-tuning performance with 6 samples per class
+************************************************************
+Fine-tuning set: 48 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning Transformer on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 6, 1: 6, 2: 6, 3: 6, 4: 6, 5: 6, 6: 6, 7: 6}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 6 samples, need to generate 14 samples
+  Class 1: original 6 samples, need to generate 14 samples
+  Class 2: original 6 samples, need to generate 14 samples
+  Class 3: original 6 samples, need to generate 14 samples
+  Class 4: original 6 samples, need to generate 14 samples
+  Class 5: original 6 samples, need to generate 14 samples
+  Class 6: original 6 samples, need to generate 14 samples
+  Class 7: original 6 samples, need to generate 14 samples
+Data augmentation completed: 48 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 8.6071, Train Acc: 0.1313, LR: 0.001000
+Epoch [10/25], Train Loss: 2.8551, Train Acc: 0.1125, LR: 0.000500
+Epoch [15/25], Train Loss: 2.5027, Train Acc: 0.1562, LR: 0.000250
+Epoch [20/25], Train Loss: 2.4235, Train Acc: 0.0750, LR: 0.000125
+Epoch [25/25], Train Loss: 2.4237, Train Acc: 0.1125, LR: 0.000063
+
+Stage 2: Unfreeze Transformer (50 epochs)
+Epoch [5/50], Train Loss: 2.1921, Train Acc: 0.1062, LR: 0.000100
+Epoch [10/50], Train Loss: 2.1420, Train Acc: 0.1562, LR: 0.000100
+Epoch [15/50], Train Loss: 2.1756, Train Acc: 0.1187, LR: 0.000050
+Epoch [20/50], Train Loss: 2.1648, Train Acc: 0.1250, LR: 0.000025
+Epoch [25/50], Train Loss: 2.1701, Train Acc: 0.1000, LR: 0.000013
+Epoch [30/50], Train Loss: 2.1642, Train Acc: 0.1250, LR: 0.000013
+Epoch [35/50], Train Loss: 2.1581, Train Acc: 0.0938, LR: 0.000006
+Epoch [40/50], Train Loss: 2.0968, Train Acc: 0.1437, LR: 0.000003
+Epoch [45/50], Train Loss: 2.0951, Train Acc: 0.1375, LR: 0.000002
+Epoch [50/50], Train Loss: 2.1428, Train Acc: 0.1000, LR: 0.000001
+
+Test results for fixed test sample (index 0):
+Model predicted label: 4
+True label: 0
+Prediction correct: No
+Predicted class name: D5
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.1094
+  Class 1 (D2): 0.0887
+  Class 2 (D3): 0.1034
+  Class 3 (D4): 0.1223
+  Class 4 (D5): 0.1658
+  Class 5 (D6): 0.1337
+  Class 6 (D7): 0.1618
+  Class 7 (W): 0.1148
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 6
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 0.2000
+Test accuracy (fixed sample): 0.0000
+
+
+************************************************************
+Testing fine-tuning performance with 7 samples per class
+************************************************************
+Fine-tuning set: 56 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning Transformer on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 7, 1: 7, 2: 7, 3: 7, 4: 7, 5: 7, 6: 7, 7: 7}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 7 samples, need to generate 13 samples
+  Class 1: original 7 samples, need to generate 13 samples
+  Class 2: original 7 samples, need to generate 13 samples
+  Class 3: original 7 samples, need to generate 13 samples
+  Class 4: original 7 samples, need to generate 13 samples
+  Class 5: original 7 samples, need to generate 13 samples
+  Class 6: original 7 samples, need to generate 13 samples
+  Class 7: original 7 samples, need to generate 13 samples
+Data augmentation completed: 56 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 8.3327, Train Acc: 0.1125, LR: 0.001000
+Epoch [10/25], Train Loss: 3.7880, Train Acc: 0.1000, LR: 0.000500
+Epoch [15/25], Train Loss: 2.7067, Train Acc: 0.1250, LR: 0.000250
+Epoch [20/25], Train Loss: 2.6461, Train Acc: 0.0688, LR: 0.000125
+Epoch [25/25], Train Loss: 2.5073, Train Acc: 0.0750, LR: 0.000063
+
+Stage 2: Unfreeze Transformer (50 epochs)
+Epoch [5/50], Train Loss: 2.2298, Train Acc: 0.1187, LR: 0.000100
+Epoch [10/50], Train Loss: 2.1357, Train Acc: 0.1000, LR: 0.000050
+Epoch [15/50], Train Loss: 2.1022, Train Acc: 0.1250, LR: 0.000025
+Epoch [20/50], Train Loss: 2.1722, Train Acc: 0.1375, LR: 0.000025
+Epoch [25/50], Train Loss: 2.1563, Train Acc: 0.0875, LR: 0.000013
+Epoch [30/50], Train Loss: 2.2246, Train Acc: 0.1000, LR: 0.000006
+Epoch [35/50], Train Loss: 2.1306, Train Acc: 0.1125, LR: 0.000003
+Epoch [40/50], Train Loss: 2.1693, Train Acc: 0.0813, LR: 0.000002
+Epoch [45/50], Train Loss: 2.1724, Train Acc: 0.1187, LR: 0.000001
+Epoch [50/50], Train Loss: 2.1264, Train Acc: 0.1062, LR: 0.000001
+
+Test results for fixed test sample (index 0):
+Model predicted label: 4
+True label: 0
+Prediction correct: No
+Predicted class name: D5
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.1155
+  Class 1 (D2): 0.0992
+  Class 2 (D3): 0.1028
+  Class 3 (D4): 0.1283
+  Class 4 (D5): 0.1674
+  Class 5 (D6): 0.1199
+  Class 6 (D7): 0.1500
+  Class 7 (W): 0.1169
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 7
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 0.1812
+Test accuracy (fixed sample): 0.0000
+
+
+************************************************************
+Testing fine-tuning performance with 8 samples per class
+************************************************************
+Fine-tuning set: 64 samples
+Test set: Fixed 1 sample (index 0)
+
+================================================================================================================================================================
+Fine-tuning Transformer on target domain (0030 material)
+Strategy: gradual
+Data augmentation: Enabled
+================================================================================================================================================================
+Class distribution in fine-tuning dataset: {0: 8, 1: 8, 2: 8, 3: 8, 4: 8, 5: 8, 6: 8, 7: 8}
+
+Performing data augmentation, target samples per class: 20
+  Class 0: original 8 samples, need to generate 12 samples
+  Class 1: original 8 samples, need to generate 12 samples
+  Class 2: original 8 samples, need to generate 12 samples
+  Class 3: original 8 samples, need to generate 12 samples
+  Class 4: original 8 samples, need to generate 12 samples
+  Class 5: original 8 samples, need to generate 12 samples
+  Class 6: original 8 samples, need to generate 12 samples
+  Class 7: original 8 samples, need to generate 12 samples
+Data augmentation completed: 64 -> 160 samples
+After augmentation, fine-tuning set: 160 samples
+
+Using gradual unfreezing strategy...
+
+Stage 1: Train classifier only (25 epochs)
+Epoch [5/25], Train Loss: 8.5962, Train Acc: 0.1187, LR: 0.000500
+Epoch [10/25], Train Loss: 4.3192, Train Acc: 0.1062, LR: 0.000500
+Epoch [15/25], Train Loss: 3.1971, Train Acc: 0.1000, LR: 0.000250
+Epoch [20/25], Train Loss: 2.4807, Train Acc: 0.1313, LR: 0.000125
+Epoch [25/25], Train Loss: 2.4718, Train Acc: 0.1500, LR: 0.000063
+
+Stage 2: Unfreeze Transformer (50 epochs)
+Epoch [5/50], Train Loss: 2.2286, Train Acc: 0.1375, LR: 0.000100
+Epoch [10/50], Train Loss: 2.2726, Train Acc: 0.0813, LR: 0.000050
+Epoch [15/50], Train Loss: 2.2586, Train Acc: 0.0813, LR: 0.000025
+Epoch [20/50], Train Loss: 2.1778, Train Acc: 0.1437, LR: 0.000025
+Epoch [25/50], Train Loss: 2.1945, Train Acc: 0.1125, LR: 0.000013
+Epoch [30/50], Train Loss: 2.1189, Train Acc: 0.1562, LR: 0.000006
+Epoch [35/50], Train Loss: 2.2330, Train Acc: 0.1125, LR: 0.000003
+Epoch [40/50], Train Loss: 2.2611, Train Acc: 0.0938, LR: 0.000003
+Epoch [45/50], Train Loss: 2.1823, Train Acc: 0.1812, LR: 0.000002
+Epoch [50/50], Train Loss: 2.1699, Train Acc: 0.1125, LR: 0.000002
+
+Test results for fixed test sample (index 0):
+Model predicted label: 4
+True label: 0
+Prediction correct: No
+Predicted class name: D5
+True class name: D1
+
+Prediction probability distribution:
+  Class 0 (D1): 0.0965
+  Class 1 (D2): 0.0927
+  Class 2 (D3): 0.0968
+  Class 3 (D4): 0.1166
+  Class 4 (D5): 0.1647
+  Class 5 (D6): 0.1473
+  Class 6 (D7): 0.1618
+  Class 7 (W): 0.1237
+
+Test accuracy (based on fixed single sample): 0.0000
+
+Results summary:
+Fine-tuning samples per class: 8
+Pretrain accuracy (0050 material): 1.0000
+Fine-tuning train accuracy: 0.1812
+Test accuracy (fixed sample): 0.0000
+
+====================================================================================================
+Fixed Sample Test Experiment Results Summary
+====================================================================================================
+        Model  Samples_Per_Class  Total_Finetune_Samples  Total_Test_Samples  Pretrain_Acc  Finetune_Train_Acc  Test_Acc Fixed_Sample_Correct
+  ImprovedMLP                  1                       8                   1           1.0            0.169643       0.0            Incorrect
+  ImprovedMLP                  2                      16                   1           1.0            0.175000       0.0            Incorrect
+  ImprovedMLP                  3                      24                   1           1.0            0.150000       0.0            Incorrect
+  ImprovedMLP                  4                      32                   1           1.0            0.156250       0.0            Incorrect
+  ImprovedMLP                  5                      40                   1           1.0            0.143750       0.0            Incorrect
+ImprovedCNN1D                  1                       8                   1           1.0            1.000000       1.0              Correct
+ImprovedCNN1D                  2                      16                   1           1.0            1.000000       1.0              Correct
+ImprovedCNN1D                  3                      24                   1           1.0            1.000000       1.0              Correct
+ImprovedCNN1D                  4                      32                   1           1.0            1.000000       1.0              Correct
+ImprovedCNN1D                  5                      40                   1           1.0            1.000000       1.0              Correct
+ImprovedCNN1D                  6                      48                   1           1.0            1.000000       0.0            Incorrect
+ImprovedCNN1D                  7                      56                   1           1.0            1.000000       0.0            Incorrect
+ImprovedCNN1D                  8                      64                   1           1.0            1.000000       0.0            Incorrect
+  Transformer                  1                       8                   1           1.0            0.187500       0.0            Incorrect
+  Transformer                  2                      16                   1           1.0            0.175000       0.0            Incorrect
+  Transformer                  3                      24                   1           1.0            0.181250       0.0            Incorrect
+  Transformer                  4                      32                   1           1.0            0.181250       0.0            Incorrect
+  Transformer                  5                      40                   1           1.0            0.193750       0.0            Incorrect
+  Transformer                  6                      48                   1           1.0            0.200000       0.0            Incorrect
+  Transformer                  7                      56                   1           1.0            0.181250       0.0            Incorrect
+  Transformer                  8                      64                   1           1.0            0.181250       0.0            Incorrect
+
+Results saved to fixed_sample_test_results.csv
+
+Experiment completed! All results saved.
+================================================================================
+Experiment end time: 2025-07-16 23:36:00

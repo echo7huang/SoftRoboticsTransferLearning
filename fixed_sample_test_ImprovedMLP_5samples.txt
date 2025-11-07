@@ -1,0 +1,20 @@
+ImprovedMLP - Fixed sample test results with 5 samples per class
+============================================================
+Fixed test sample index: 0
+Test accuracy: 0.0000
+Fine-tuning train accuracy: 0.1437
+Pretrain accuracy (0050 material): 1.0000
+
+True label: 0 (D1)
+Predicted label: 1 (D2)
+Prediction correct: No
+
+Prediction probability distribution:
+  Class 0 (D1): 0.0010
+  Class 1 (D2): 0.9989
+  Class 2 (D3): 0.0000
+  Class 3 (D4): 0.0000
+  Class 4 (D5): 0.0001
+  Class 5 (D6): 0.0000
+  Class 6 (D7): 0.0000
+  Class 7 (W): 0.0000
