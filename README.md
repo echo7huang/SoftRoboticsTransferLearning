@@ -1,17 +1,17 @@
-# Transfer Learning for Soft Gripper Material Classification
+# Transfer Learning for Soft Actuator Failure Classification
 
-This repository contains a transfer learning pipeline for classifying soft gripper materials using time-series sensor data. The project demonstrates how to transfer knowledge from one material type to others using various neural network architectures with minimal labeled data.
+This repository contains a transfer learning pipeline for classifying soft actuator failures using time-series sensor data. The project demonstrates how to transfer knowledge from one actuator type to others using various neural network architectures with minimal labeled data.
 
 ## Overview
 
-The project implements a complete machine learning pipeline for soft robotics gripper classification:
+The project implements a complete machine learning pipeline for soft robotics actuator failure classification:
 
 - **Data preprocessing** from raw sensor measurements
 - **Feature extraction** using the pycatch22 time-series feature library
 - **Transfer learning** with three neural network architectures (MLP, RNN, Transformer)
 - **Model evaluation** with various training data sizes and comprehensive visualization
 
-The system classifies different gripper configurations (D1-D7) and water samples (W) using time-series data from soft gripper sensors.
+The system classifies different actuator configurations (D1-D7) and working samples (W) using time-series data from soft actuator sensors.
 
 ## Project Structure
 
@@ -36,6 +36,33 @@ The system classifies different gripper configurations (D1-D7) and water samples
 └── 5_inferencingPipeline.py           # End-to-end inference pipeline
 ```
 
+## Dependencies
+
+This repo is tested with Python 3.7+. 
+
+Python 3 dependencies:
+* PyTorch 1.12+
+* NumPy
+* Pandas
+* Matplotlib
+* Seaborn
+* Scikit-learn
+* pycatch22
+
+## Quick Setup
+
+We provide a conda environment setup for easy installation:
+
+```bash
+conda env create -f environment.yml
+```
+
+Or install dependencies manually:
+
+```bash
+pip install torch numpy pandas matplotlib seaborn scikit-learn pycatch22
+```
+
 ## Pipeline Workflow
 
 ### 1. Data Preprocessing
@@ -49,7 +76,7 @@ Converts raw `.txt` sensor data files to `.csv` format for easier processing.
 python 1_dataLabelTimeStampGeneration.py
 python 1_1_dataSampleVisualization.py
 ```
-- Generates labels for different gripper configurations
+- Generates labels for different actuator configurations
 - Creates timestamp mappings
 - Visualizes sample data distributions
 
@@ -139,17 +166,6 @@ Results are saved as:
 - `confusion_matrix_*.png` - Per-model confusion matrices
 - `fixed_sample_test_results.csv` - Detailed numerical results
 
-## Requirements
-
-- Python 3.7+
-- PyTorch
-- NumPy
-- Pandas
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- pycatch22
-
 ## Usage Example
 
 ```python
@@ -164,6 +180,8 @@ python 5_inferencingPipeline.py
 
 - **Input**: Time-series CSV files with sensor measurements
 - **Labels**: 8 classes (D1, D2, D3, D4, D5, D6, D7, W)
+  - D1-D7: Different failure modes
+  - W: Working (normal) state
 - **Features**: 22 catch22 features extracted from time-series data
 - **Domains**: Material 0030 (target, 160 samples) and Material 0050 (source, variable samples)
 
